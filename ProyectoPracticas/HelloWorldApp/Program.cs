@@ -13,7 +13,7 @@ namespace HelloWorldApp
         {
             nationalities = new List<string>()
             {
-                "Australian",
+                "Spanish",
                 "Mongolian",
                 "Russian",
                 "Austrian",
