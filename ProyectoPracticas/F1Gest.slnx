@@ -1,11 +1,14 @@
 <Solution>
   <Folder Name="/Library/">
-    <Project Path="ClassLibrary/ClassLibrary.csproj" />
+    <Project Path="ClassLibrary/F1GestLib.csproj" />
   </Folder>
   <Folder Name="/Presentation/">
     <File Path="Class2.cs" />
   </Folder>
   <Folder Name="/Testing/">
     <File Path="Class3.cs" />
+  </Folder>
+  <Folder Name="/Testing/Lab1/">
+    <Project Path="HelloWorldApp/HelloWorldApp.csproj" />
   </Folder>
 </Solution>
