@@ -6,7 +6,11 @@ using System.Threading.Tasks;
 
 namespace F1Gest.Entities
 {
-    public partial class DriverRole
+    public enum DriverRole: int
     {
+        Main=0,
+        Secondary=1,
+        Reserve=2,
+        Equal=3,
     }
 }
