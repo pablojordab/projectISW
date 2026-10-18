@@ -6,7 +6,10 @@ using System.Threading.Tasks;
 
 namespace F1Gest.Entities
 {
-    public partial class PenaltyApplication
+    public enum PenaltyApplication : int
     {
+        Driver = 0,
+        Team = 1,
+        None = 2
     }
 }
