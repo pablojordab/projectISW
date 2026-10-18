@@ -1,6 +1,6 @@
 <Solution>
   <Folder Name="/Library/">
-    <Project Path="ClassLibrary/F1GestLib.csproj" />
+    <Project Path="ClassLibrary/F1GestLib.csproj" Id="f9fee68e-335e-4928-a852-0c26e5266ff7" />
   </Folder>
   <Folder Name="/Presentation/">
     <File Path="Class2.cs" />
@@ -9,6 +9,6 @@
     <File Path="Class3.cs" />
   </Folder>
   <Folder Name="/Testing/Lab1/">
-    <Project Path="HelloWorldApp/HelloWorldApp.csproj" />
+    <Project Path="HelloWorldApp/HelloWorldApp.csproj" Id="d647f751-778e-46a1-8b56-c1798e1bc759" />
   </Folder>
 </Solution>
