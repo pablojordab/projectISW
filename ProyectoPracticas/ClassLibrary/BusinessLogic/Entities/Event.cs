@@ -8,5 +8,17 @@ namespace F1Gest.Entities
 {
     public partial class Event
     {
+        public Event()
+        {
+            InvolvedParticipants = new List<Participation>();
+        }
+
+        public Event(string description, int lap, DateTime timeStamp, Race race) : this()
+        {
+            this.Description = description;
+            this.Lap = lap;
+            this.TimeStamp = timeStamp;
+            this.race = race;
+        }
     }
 }

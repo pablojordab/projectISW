@@ -6,7 +6,11 @@ using System.Threading.Tasks;
 
 namespace F1Gest.Entities
 {
-    public partial class IncidentType
+    public enum IncidentType : int
     {
+        Collision = 0,
+        OffTrack = 1,
+        OutsideOvertake = 2,
+        None = 3,
     }
 }
