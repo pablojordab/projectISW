@@ -42,12 +42,35 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BusinessLogic\Class1.cs" />
+    <Compile Include="BusinessLogic\Entities\Circuit.cs" />
+    <Compile Include="BusinessLogic\Entities\Contract.cs" />
+    <Compile Include="BusinessLogic\Entities\Driver.cs" />
+    <Compile Include="BusinessLogic\Entities\Event.cs" />
+    <Compile Include="BusinessLogic\Entities\F1Championship.cs" />
+    <Compile Include="BusinessLogic\Entities\Noted.cs" />
+    <Compile Include="BusinessLogic\Entities\Participation.cs" />
+    <Compile Include="BusinessLogic\Entities\Penalty.cs" />
+    <Compile Include="BusinessLogic\Entities\Race.cs" />
+    <Compile Include="BusinessLogic\Entities\Team.cs" />
     <Compile Include="Persistence\Class4.cs" />
+    <Compile Include="Persistence\Entities\Circuit.cs" />
+    <Compile Include="Persistence\Entities\Contract.cs" />
+    <Compile Include="Persistence\Entities\Driver.cs" />
+    <Compile Include="Persistence\Entities\DriverRole.cs" />
+    <Compile Include="Persistence\Entities\Event.cs" />
+    <Compile Include="Persistence\Entities\F1Championship.cs" />
+    <Compile Include="Persistence\Entities\IncidentType.cs" />
+    <Compile Include="Persistence\Entities\Noted.cs" />
+    <Compile Include="Persistence\Entities\Participation.cs" />
+    <Compile Include="Persistence\Entities\Penalty.cs" />
+    <Compile Include="Persistence\Entities\PenaltyApplication.cs" />
+    <Compile Include="Persistence\Entities\PenaltyType.cs" />
+    <Compile Include="Persistence\Entities\Race.cs" />
+    <Compile Include="Persistence\Entities\ResultStatus.cs" />
+    <Compile Include="Persistence\Entities\Team.cs" />
+    <Compile Include="Persistence\Entities\UnderInvestigation.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="BusinessLogic\Entities\" />
-    <Folder Include="Persistence\Entities\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
