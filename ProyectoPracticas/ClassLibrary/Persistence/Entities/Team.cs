@@ -8,17 +8,28 @@ namespace F1Gest.Entities
 {
     public partial class Team
     {
-        public Team()
+        public string Headquarter
         {
-            // Colecciones
-            Contracts = new List<Contract>();
+            get;
+            set;
         }
 
-        public Team(string headquarter, string name, string teamPrincipal) : this()
+        public string Name
         {
-            this.Headquarter = headquarter;
-            this.Name = name;
-            this.TeamPrincipal = teamPrincipal;
+            get;
+            set;
+        }
+
+        public string TeamPrincipal
+        {
+            get;
+            set;
+        }
+
+        public virtual ICollection<Contract> Contracts
+        {
+            get;
+            set;
         }
     }
 }
