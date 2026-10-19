@@ -6,6 +6,6 @@ namespace F1Gest.Entities
     {
         Yes = 2,
         NotNecessary = 1,
-        None = 0
+        None = 0,
     }
 }
