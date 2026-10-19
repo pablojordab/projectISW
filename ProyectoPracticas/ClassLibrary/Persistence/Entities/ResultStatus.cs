@@ -6,7 +6,11 @@ using System.Threading.Tasks;
 
 namespace F1Gest.Entities
 {
-    public partial class ResultStatus
+    public enum ResultStatus : int
     {
+        Disqualified = 3,
+        Retired = 2,
+        Finished = 1,
+        None = 0,
     }
 }
