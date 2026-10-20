@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using F1Gest.Entities;
@@ -88,7 +88,7 @@ namespace F1GestObjectDesignTest
         {
             Driver driver = new Driver(Code, Name, Nationality, Number);
             Team team = new Team("Austria", "Red Bull Racing", "Laurent Mekies");
-            Contract contract = new Contract(DateTime.Today.AddYears(1), DriverRole.Main, DateTime.Today.AddYears(-1), driver, team);
+            Contract contract = new Contract(driver, DateTime.Today.AddYears(1), DriverRole.Main, team, DateTime.Today.AddYears(-1));
 
             driver.Contracts = new List<Contract> { contract };
 

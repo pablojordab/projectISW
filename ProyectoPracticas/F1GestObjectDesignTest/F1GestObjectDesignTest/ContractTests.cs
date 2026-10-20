@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using F1Gest.Entities;
@@ -33,7 +33,7 @@ namespace F1GestObjectDesignTest
             Driver driver = CreateDriver();
             Team team = CreateTeam();
 
-            Contract contract = new Contract(ContractEnd, Role, ContractStart, driver, team);
+            Contract contract = new Contract(driver, ContractEnd, Role, team, ContractStart);
 
             Assert.That(contract.Start, Is.EqualTo(ContractStart), "Start not properly initialized. Please check whether you have correctly assigned the parameter in the constructor.");
             Assert.That(contract.EndContract, Is.EqualTo(ContractEnd), "EndContract not properly initialized. Please check whether you have correctly assigned the parameter in the constructor.");
@@ -45,7 +45,7 @@ namespace F1GestObjectDesignTest
         [Test]
         public void Constructor_InitializesEmptyParticipations()
         {
-            Contract contract = new Contract(ContractEnd, Role, ContractStart, CreateDriver(), CreateTeam());
+            Contract contract = new Contract(CreateDriver(), ContractEnd, Role, CreateTeam(), ContractStart);
 
             Assert.That(contract.Participations, Is.Not.Null, "Participations collection not initialized. Patch the problem adding: Participations = new List<Participation>(); to the constructor with parameters.");
             Assert.That(contract.Participations, Is.Empty, "Participations should be empty after construction.");
@@ -57,7 +57,7 @@ namespace F1GestObjectDesignTest
             DateTime futureStart = DateTime.Today.AddYears(1);
             DateTime futureEnd = DateTime.Today.AddYears(2);
 
-            Assert.That(() => new Contract(futureEnd, Role, futureStart, CreateDriver(), CreateTeam()),
+            Assert.That(() => new Contract(CreateDriver(), futureEnd, Role, CreateTeam(), futureStart),
                 Throws.TypeOf<ServiceException>(),
                 "The constructor should throw a ServiceException when today's date is earlier than Start, since the contract dates must contain the current day.");
         }
@@ -68,7 +68,7 @@ namespace F1GestObjectDesignTest
             DateTime pastStart = DateTime.Today.AddYears(-2);
             DateTime pastEnd = DateTime.Today.AddYears(-1);
 
-            Assert.That(() => new Contract(pastEnd, Role, pastStart, CreateDriver(), CreateTeam()),
+            Assert.That(() => new Contract(CreateDriver(), pastEnd, Role, CreateTeam(), pastStart),
                 Throws.TypeOf<ServiceException>(),
                 "The constructor should throw a ServiceException when today's date is later than EndContract, since the contract dates must contain the current day.");
         }
@@ -76,7 +76,7 @@ namespace F1GestObjectDesignTest
         [Test]
         public void Role_CanBeSetAndRetrieved()
         {
-            Contract contract = new Contract(ContractEnd, Role, ContractStart, CreateDriver(), CreateTeam());
+            Contract contract = new Contract(CreateDriver(), ContractEnd, Role, CreateTeam(), ContractStart);
 
             contract.Role = DriverRole.Secondary;
 
@@ -88,11 +88,11 @@ namespace F1GestObjectDesignTest
         {
             Driver driver = CreateDriver();
             Team team = CreateTeam();
-            Contract contract = new Contract(ContractEnd, Role, ContractStart, driver, team);
+            Contract contract = new Contract(driver, ContractEnd, Role, team, ContractStart);
             F1Championship championship = new F1Championship("https://www.fia.com/regulation/category/110", 2026);
             Circuit circuit = new Circuit("Australia", 5.303, "Albert Park");
             Race race = new Race(DateTime.Today, 58, championship, circuit);
-            Participation participation = new Participation(contract, race);
+            Participation participation = new Participation(0, 0, null, contract, race);
 
             contract.Participations = new List<Participation> { participation };
 
