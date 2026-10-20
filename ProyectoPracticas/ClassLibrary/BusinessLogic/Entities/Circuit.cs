@@ -12,7 +12,7 @@ namespace F1Gest.Entities
             Races = new List<Race>();
         }
 
-        public Circuit(String Country, String Name, Double Kms)
+        public Circuit(String Country, Double Kms ,String Name)
         {
             this.Country = Country;
             this.Name = Name;
