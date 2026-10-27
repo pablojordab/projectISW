@@ -16,11 +16,9 @@ namespace F1Gest.Entities
         }
 
         // int Id se omite porque se asigna automáticamente con Entity Framework.
-        public Participation(int finalRacePosition, int points, DateTime? raceTime, Contract contract, Race race) : this()
+        public Participation(Contract contract, Race race) : this()
         {
-            this.FinalRacePosition = finalRacePosition;
-            this.Points = points;
-            this.RaceTime = raceTime;
+           
             
             this.Contract = contract;
             this.Race = race;

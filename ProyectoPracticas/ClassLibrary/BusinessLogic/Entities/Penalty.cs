@@ -16,7 +16,7 @@ namespace F1Gest.Entities
 
 
         // int Id se omite porque se asigna automáticamente con Entity Framework. Aquí incluimos application y type para especificar la sanción
-        public Penalty (PenaltyApplication application, bool servedDuringRace, PenaltyType type, Noted notedEvent, Participation participation) :this()
+        public Penalty (PenaltyApplication application, PenaltyType type, Noted notedEvent, Participation participation, bool servedDuringRace = false) :this()
         {
             this.Application = application;
             this.ServedDuringRace = servedDuringRace;

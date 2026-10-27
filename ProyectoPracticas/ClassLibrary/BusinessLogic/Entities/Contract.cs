@@ -12,7 +12,7 @@ namespace F1Gest.Entities
         {
             Participations = new List<Participation>();
         }
-        public Contract(Driver driver,DateTime endContract, DriverRole role, Team team, DateTime start)
+        public Contract(DateTime endContract, DriverRole role, DateTime start, Driver driver, Team team)
         {
             this.EndContract = endContract;
             this.Start = start;
