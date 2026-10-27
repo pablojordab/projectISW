@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using F1Gest.Entities;
 using NUnit.Framework;
 
