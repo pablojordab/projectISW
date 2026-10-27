@@ -89,8 +89,8 @@ namespace F1GestObjectDesignTest
             Event evt = new Event(Description, Lap, TimeStamp, CreateRace());
             Driver driver = new Driver("VER", "Max Verstappen", "Holandés", 3);
             Team team = new Team("Austria", "Red Bull Racing", "Laurent Mekies");
-            Contract contract = new Contract(driver, DateTime.Today.AddYears(1), DriverRole.Main, team, DateTime.Today.AddYears(-1));
-            Participation participation = new Participation(0, 0, null, contract, CreateRace());
+            Contract contract = new Contract(DateTime.Today.AddYears(1), DriverRole.Main, DateTime.Today.AddYears(-1), driver, team);
+            Participation participation = new Participation(contract, CreateRace());
 
             evt.InvolvedParticipants = new List<Participation> { participation };
 

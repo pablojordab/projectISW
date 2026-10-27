@@ -15,18 +15,18 @@ namespace F1GestObjectDesignTest
             F1Championship championship = new F1Championship("https://www.fia.com/regulation/category/110", 2026);
             Circuit circuit = new Circuit("Australia", 5.303, "Albert Park");
             Race race = new Race(new DateTime(2026, 3, 8), 58, championship, circuit);
-            return new Noted("Salida de pista de Verstappen", 12, new DateTime(2026, 3, 8, 15, 20, 0), race, IncidentType.OffTrack, UnderInvestigation.None);
+            return new Noted("Salida de pista de Verstappen", 12, new DateTime(2026, 3, 8, 15, 20, 0), IncidentType.OffTrack, race);
         }
 
         private static Participation CreateParticipation()
         {
             Driver driver = new Driver("VER", "Max Verstappen", "Holandés", 3);
             Team team = new Team("Austria", "Red Bull Racing", "Laurent Mekies");
-            Contract contract = new Contract(driver, DateTime.Today.AddYears(1), DriverRole.Main, team, DateTime.Today.AddYears(-1));
+            Contract contract = new Contract(DateTime.Today.AddYears(1), DriverRole.Main, DateTime.Today.AddYears(-1), driver, team);
             F1Championship championship = new F1Championship("https://www.fia.com/regulation/category/110", 2026);
             Circuit circuit = new Circuit("Australia", 5.303, "Albert Park");
             Race race = new Race(DateTime.Today, 58, championship, circuit);
-            return new Participation(0, 0, null, contract, race);
+            return new Participation(contract, race);
         }
 
         [Test]
@@ -43,7 +43,7 @@ namespace F1GestObjectDesignTest
             Noted notedEvent = CreateNotedEvent();
             Participation participation = CreateParticipation();
 
-            Penalty penalty = new Penalty(Application, false, Type, notedEvent, participation);
+            Penalty penalty = new Penalty(Application, Type, notedEvent, participation);
 
             Assert.That(penalty.Application, Is.EqualTo(Application), "Application not properly initialized. Please check whether you have correctly assigned the parameter in the constructor.");
             Assert.That(penalty.Type, Is.EqualTo(Type), "Type not properly initialized. Please check whether you have correctly assigned the parameter in the constructor.");
@@ -54,7 +54,7 @@ namespace F1GestObjectDesignTest
         [Test]
         public void Constructor_SetsServedDuringRaceToFalse()
         {
-            Penalty penalty = new Penalty(Application, false, Type, CreateNotedEvent(), CreateParticipation());
+            Penalty penalty = new Penalty(Application, Type, CreateNotedEvent(), CreateParticipation());
 
             Assert.That(penalty.ServedDuringRace, Is.False, "ServedDuringRace should be initialized to false, since it is not known yet whether the penalty will be served during or after the race.");
         }
@@ -62,7 +62,7 @@ namespace F1GestObjectDesignTest
         [Test]
         public void ServedDuringRace_CanBeSetAndRetrieved()
         {
-            Penalty penalty = new Penalty(Application, false, Type, CreateNotedEvent(), CreateParticipation());
+            Penalty penalty = new Penalty(Application, Type, CreateNotedEvent(), CreateParticipation());
 
             penalty.ServedDuringRace = true;
 
@@ -72,7 +72,7 @@ namespace F1GestObjectDesignTest
         [Test]
         public void Type_CanBeSetAndRetrieved()
         {
-            Penalty penalty = new Penalty(Application, false, Type, CreateNotedEvent(), CreateParticipation());
+            Penalty penalty = new Penalty(Application, Type, CreateNotedEvent(), CreateParticipation());
 
             penalty.Type = PenaltyType.Disqualification;
 
@@ -82,7 +82,7 @@ namespace F1GestObjectDesignTest
         [Test]
         public void Application_CanBeSetAndRetrieved()
         {
-            Penalty penalty = new Penalty(Application, false, Type, CreateNotedEvent(), CreateParticipation());
+            Penalty penalty = new Penalty(Application, Type, CreateNotedEvent(), CreateParticipation());
 
             penalty.Application = PenaltyApplication.Team;
 

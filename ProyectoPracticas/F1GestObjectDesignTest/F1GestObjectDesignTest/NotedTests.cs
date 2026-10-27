@@ -39,7 +39,7 @@ namespace F1GestObjectDesignTest
         {
             Race race = CreateRace();
 
-            Noted noted = new Noted(Description, Lap, TimeStamp, race, Type, UnderInvestigation.None);
+            Noted noted = new Noted(Description, Lap, TimeStamp, Type, race);
 
             Assert.That(noted.Description, Is.EqualTo(Description), "Description not properly initialized. Please check whether you have correctly called base(aDescription, aLap, aTimeStamp, aRace) in the constructor.");
             Assert.That(noted.Lap, Is.EqualTo(Lap), "Lap not properly initialized. Please check whether you have correctly called base(aDescription, aLap, aTimeStamp, aRace) in the constructor.");
@@ -50,7 +50,7 @@ namespace F1GestObjectDesignTest
         [Test]
         public void Constructor_SetsIncidentType()
         {
-            Noted noted = new Noted(Description, Lap, TimeStamp, CreateRace(), Type, UnderInvestigation.None);
+            Noted noted = new Noted(Description, Lap, TimeStamp, Type, CreateRace());
 
             Assert.That(noted.IncidentType, Is.EqualTo(Type), "IncidentType not properly initialized. Please check whether you have correctly assigned the parameter in the constructor.");
         }
@@ -58,7 +58,7 @@ namespace F1GestObjectDesignTest
         [Test]
         public void Constructor_SetsInvestigatedToNone()
         {
-            Noted noted = new Noted(Description, Lap, TimeStamp, CreateRace(), Type, UnderInvestigation.None);
+            Noted noted = new Noted(Description, Lap, TimeStamp, Type, CreateRace());
 
             Assert.That(noted.Investigated, Is.EqualTo(UnderInvestigation.None), "Investigated should default to UnderInvestigation.None until the stewards have reviewed the event.");
         }
@@ -66,7 +66,7 @@ namespace F1GestObjectDesignTest
         [Test]
         public void Investigated_CanBeSetAndRetrieved()
         {
-            Noted noted = new Noted(Description, Lap, TimeStamp, CreateRace(), Type, UnderInvestigation.None);
+            Noted noted = new Noted(Description, Lap, TimeStamp, Type, CreateRace());
 
             noted.Investigated = UnderInvestigation.Yes;
 
@@ -76,7 +76,7 @@ namespace F1GestObjectDesignTest
         [Test]
         public void IncidentType_CanBeSetAndRetrieved()
         {
-            Noted noted = new Noted(Description, Lap, TimeStamp, CreateRace(), Type, UnderInvestigation.None);
+            Noted noted = new Noted(Description, Lap, TimeStamp, Type, CreateRace());
 
             noted.IncidentType = IncidentType.Collision;
 
@@ -86,12 +86,12 @@ namespace F1GestObjectDesignTest
         [Test]
         public void Penalty_CanBeAssignedDirectly()
         {
-            Noted noted = new Noted(Description, Lap, TimeStamp, CreateRace(), Type, UnderInvestigation.None);
+            Noted noted = new Noted(Description, Lap, TimeStamp, Type, CreateRace());
             Driver driver = new Driver("VER", "Max Verstappen", "Holandés", 3);
             Team team = new Team("Austria", "Red Bull Racing", "Laurent Mekies");
-            Contract contract = new Contract(driver, DateTime.Today.AddYears(1), DriverRole.Main, team, DateTime.Today.AddYears(-1));
-            Participation participation = new Participation(0, 0, null, contract, CreateRace());
-            Penalty penalty = new Penalty(PenaltyApplication.Driver, false, PenaltyType.FiveSeconds, noted, participation);
+            Contract contract = new Contract(DateTime.Today.AddYears(1), DriverRole.Main, DateTime.Today.AddYears(-1), driver, team);
+            Participation participation = new Participation(contract, CreateRace());
+            Penalty penalty = new Penalty(PenaltyApplication.Driver, PenaltyType.FiveSeconds, noted, participation);
 
             noted.Penalty = penalty;
 

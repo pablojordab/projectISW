@@ -14,10 +14,10 @@ namespace F1Gest.Entities
             IncidentType = F1Gest.Entities.IncidentType.None;
         }
 
-        public Noted(string description, int lap, DateTime timeStamp, Race race, IncidentType incidentType, UnderInvestigation investigated) : base(description, lap, timeStamp, race)
+        public Noted(string description, int lap, DateTime timeStamp, IncidentType incidentType, Race race) : base(description, lap, timeStamp, race)
         {
             IncidentType = incidentType;
-            Investigated = investigated;
+            Investigated = UnderInvestigation.None;
         }
     }
 }
