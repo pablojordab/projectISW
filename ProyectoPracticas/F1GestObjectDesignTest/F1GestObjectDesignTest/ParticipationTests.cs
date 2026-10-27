@@ -17,7 +17,7 @@ namespace F1GestObjectDesignTest
         {
             Driver driver = new Driver("VER", "Max Verstappen", "Holandés", 3);
             Team team = new Team("Austria", "Red Bull Racing", "Laurent Mekies");
-            return new Contract(driver, ContractEnd, DriverRole.Main, team, ContractStart);
+            return new Contract(ContractEnd, DriverRole.Main, ContractStart, driver, team);
         }
 
         private static Race CreateRace(DateTime date)
@@ -44,7 +44,7 @@ namespace F1GestObjectDesignTest
             Contract contract = CreateContract();
             Race race = CreateRace(DateTime.Today);
 
-            Participation participation = new Participation(0, 0, null, contract, race);
+            Participation participation = new Participation(contract, race);
 
             Assert.That(participation.Contract, Is.SameAs(contract), "Contract not properly initialized. Please check whether you have correctly assigned the parameter in the constructor.");
             Assert.That(participation.Race, Is.SameAs(race), "Race not properly initialized. Please check whether you have correctly assigned the parameter in the constructor.");
@@ -53,7 +53,7 @@ namespace F1GestObjectDesignTest
         [Test]
         public void Constructor_InitializesEmptyCollections()
         {
-            Participation participation = new Participation(0, 0, null, CreateContract(), CreateRace(DateTime.Today));
+            Participation participation = new Participation(CreateContract(), CreateRace(DateTime.Today));
 
             Assert.That(participation.Events, Is.Not.Null, "Events collection not initialized. Patch the problem adding: Events = new List<Event>(); to the constructor with parameters.");
             Assert.That(participation.Events, Is.Empty, "Events should be empty after construction.");
@@ -64,7 +64,7 @@ namespace F1GestObjectDesignTest
         [Test]
         public void Constructor_SetsStatusToNone()
         {
-            Participation participation = new Participation(0, 0, null, CreateContract(), CreateRace(DateTime.Today));
+            Participation participation = new Participation(CreateContract(), CreateRace(DateTime.Today));
 
             Assert.That(participation.Status, Is.EqualTo(ResultStatus.None), "Status should default to ResultStatus.None until the race has finished and the result is known.");
         }
@@ -76,7 +76,7 @@ namespace F1GestObjectDesignTest
             Contract contract = CreateContract();
             Race race = CreateRace(ContractEnd.AddDays(1));
 
-            Assert.That(() => new Participation(0, 0, null, contract, race), Throws.TypeOf<ServiceException>(),
+            Assert.That(() => new Participation(contract, race), Throws.TypeOf<ServiceException>(),
                 "The constructor should throw a ServiceException when the race date falls outside the driver's contract dates, since a driver cannot participate in a race without a valid contract for that date.");
         }
 
@@ -85,17 +85,17 @@ namespace F1GestObjectDesignTest
         {
             Contract contract = CreateContract();
             Race race = CreateRace(DateTime.Today);
-            Participation existing = new Participation(0, 0, null, contract, race);
+            Participation existing = new Participation(contract, race);
             race.Participations = new List<Participation> { existing };
 
-            Assert.That(() => new Participation(0, 0, null, contract, race), Throws.TypeOf<ServiceException>(),
+            Assert.That(() => new Participation(contract, race), Throws.TypeOf<ServiceException>(),
                 "The constructor should throw a ServiceException when the driver already has a participation registered in the same race, since a driver cannot participate twice in the same race.");
         }
        */
         [Test]
         public void Points_CanBeSetAndRetrieved()
         {
-            Participation participation = new Participation(0, 0, null, CreateContract(), CreateRace(DateTime.Today));
+            Participation participation = new Participation(CreateContract(), CreateRace(DateTime.Today));
 
             participation.Points = 25;
 
@@ -105,7 +105,7 @@ namespace F1GestObjectDesignTest
         [Test]
         public void FinalRacePosition_CanBeSetAndRetrieved()
         {
-            Participation participation = new Participation(0, 0, null, CreateContract(), CreateRace(DateTime.Today));
+            Participation participation = new Participation(CreateContract(), CreateRace(DateTime.Today));
 
             participation.FinalRacePosition = 1;
 
@@ -115,7 +115,7 @@ namespace F1GestObjectDesignTest
         [Test]
         public void Status_CanBeSetAndRetrieved()
         {
-            Participation participation = new Participation(0, 0, null, CreateContract(), CreateRace(DateTime.Today));
+            Participation participation = new Participation(CreateContract(), CreateRace(DateTime.Today));
 
             participation.Status = ResultStatus.Finished;
 
@@ -125,7 +125,7 @@ namespace F1GestObjectDesignTest
         [Test]
         public void Events_CanBeAssignedDirectly()
         {
-            Participation participation = new Participation(0, 0, null, CreateContract(), CreateRace(DateTime.Today));
+            Participation participation = new Participation(CreateContract(), CreateRace(DateTime.Today));
             Race race = CreateRace(DateTime.Today);
             Event evt = new Event("Comienzo de la carrera", 0, DateTime.Today, race);
 
@@ -138,10 +138,10 @@ namespace F1GestObjectDesignTest
         [Test]
         public void Penalties_CanBeAssignedDirectly()
         {
-            Participation participation = new Participation(0, 0, null, CreateContract(), CreateRace(DateTime.Today));
+            Participation participation = new Participation(CreateContract(), CreateRace(DateTime.Today));
             Race race = CreateRace(DateTime.Today);
-            Noted noted = new Noted("Salida de pista", 12, DateTime.Today, race, IncidentType.OffTrack, UnderInvestigation.None);
-            Penalty penalty = new Penalty(PenaltyApplication.Driver, false, PenaltyType.FiveSeconds, noted, participation);
+            Noted noted = new Noted("Salida de pista", 12, DateTime.Today, IncidentType.OffTrack, race);
+            Penalty penalty = new Penalty(PenaltyApplication.Driver, PenaltyType.FiveSeconds, noted, participation);
 
             participation.Penalties = new List<Penalty> { penalty };
 
