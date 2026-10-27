@@ -10,8 +10,7 @@ namespace F1Gest.Entities
 {
     public partial class F1Championship
     {
-        [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.None)]
+        [DatabaseGenerated(DatabaseGeneratedOption.None),Key()]
         public int Year { get; set; }
 
         public string Regulation { get; set; }
