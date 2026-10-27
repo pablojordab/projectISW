@@ -15,8 +15,8 @@ namespace F1Gest.Entities
         public Contract(Driver driver,DateTime endContract, DriverRole role, Team team, DateTime start)
         {
             this.EndContract = endContract;
+            this.Role = role; 
             this.Start = start;
-            this.Role = role; //(DriverRole)3
 
             Driver = driver;
             Team = team;
