@@ -21,5 +21,10 @@ namespace F1Gest.Entities
         public virtual Race Race { get; set; }
 
         public virtual ICollection<Participation> InvolvedParticipants { get; set; }
+
+        public void AddParticipant(Participation aParticipation)
+        {
+            InvolvedParticipants.Add(aParticipation);
+        }
     }
 }
