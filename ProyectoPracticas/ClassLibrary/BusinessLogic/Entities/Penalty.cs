@@ -19,7 +19,7 @@ namespace F1Gest.Entities
         public Penalty (PenaltyApplication application, PenaltyType type, Noted notedEvent, Participation participation, bool servedDuringRace = false) :this()
         {
             this.Application = application;
-            this.ServedDuringRace = false;
+            this.ServedDuringRace = servedDuringRace;
             this.Type = type;
             this.NotedEvent = notedEvent;
             this.Participation = participation;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
 
 namespace F1Gest.Entities
 {
@@ -18,8 +19,10 @@ namespace F1Gest.Entities
 
         public int Points { get; set; }
 
+        [Required]
         public virtual Race Race { get; set; }
 
+        [Required]
         public virtual Contract Contract { get; set; }
 
         public virtual ICollection<Event> Events { get; set; }

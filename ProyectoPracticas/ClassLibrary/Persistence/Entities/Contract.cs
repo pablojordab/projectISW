@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
 
 namespace F1Gest.Entities
 {
@@ -21,8 +22,10 @@ namespace F1Gest.Entities
 
         public virtual ICollection<Participation> Participations { get; set;}
 
+        [Required]
         public virtual Team Team { get; set; }
 
+        [Required]
         public virtual Driver Driver { get; set; }
 
     }

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
 
 namespace F1Gest.Entities
 {
@@ -24,10 +25,11 @@ namespace F1Gest.Entities
             get;
             set;
         }
-
+        [Required]
         public virtual F1Championship Championship { get; set; }                // Cardinalidad máxima 1
         public virtual ICollection<Participation> Participations { get; set; }  // Cardinalidad máxima *
-        public virtual ICollection<Event> Events { get; set; }                  // Cardinalidad máxima *
+        public virtual ICollection<Event> Events { get; set; }
+        [Required]// Cardinalidad máxima *
         public virtual Circuit Circuit { get; set; }                            // Cardinalidad máxima 1
     }
 }

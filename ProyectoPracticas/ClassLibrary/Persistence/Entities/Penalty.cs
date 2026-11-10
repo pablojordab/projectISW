@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
 
 namespace F1Gest.Entities
 {
@@ -16,8 +17,10 @@ namespace F1Gest.Entities
 
         public bool ServedDuringRace { get; set; }
 
+        [Required]
         public virtual Participation Participation { get; set; }
 
+        [Required]
         public virtual Noted NotedEvent { get; set; }
     }
 }
