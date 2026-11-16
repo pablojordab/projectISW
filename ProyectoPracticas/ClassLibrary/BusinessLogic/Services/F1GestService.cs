@@ -142,5 +142,21 @@ namespace F1Gest.Services
         // Resto de métodos necesarios para el servicio
         //
 
+        //Caso 1
+        public void SaveDriver(Driver driver)
+        {
+            // Comprobamos si ya existe el piloto
+            if (dal.GetById<Driver>(driver.Code) == null)
+            {
+                dal.Insert<Driver>(driver);
+                dal.Commit();
+            }
+            else
+            {
+                throw new ServiceException("El piloto ya existe.");
+            }
+        }
+
+
     }
 }
