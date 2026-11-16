@@ -24,5 +24,10 @@ namespace F1Gest.Services
         //
         void SaveDriver(Driver driver);
 
+
+        ICollection<Race> GetAllRaces();
+        ICollection<Participation> GetParticipationsByRace(Race carrera);
+        void AddEvent(String descripcion, int vuelta, DateTime fecha, IncidentType tipo, Race carrera, ICollection<Participation> participantes);
+
     }
 }

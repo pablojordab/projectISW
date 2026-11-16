@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
+using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -158,5 +159,54 @@ namespace F1Gest.Services
         }
 
 
+
+
+        // Caso 4
+        public ICollection<Race> GetAllRaces()
+        {
+            return dal.GetAll<Race>().ToList();
+        }
+
+        public ICollection<Participation> GetParticipationsByRace(Race carrera)
+        {
+            if (carrera == null) throw new ServiceException("Debe elegir una carrera.");
+            return carrera.Participations;
+        }
+
+        public void AddEvent(String descripcion, int vuelta, DateTime fecha, IncidentType tipo, Race carrera, ICollection<Participation> participantes)
+        {
+            if (carrera == null)
+            {
+                throw new ServiceException("Debe especificarse una carrera válida.");
+            }
+
+            if (participantes == null  ||  participantes.Count == 0)
+            {
+                throw new ServiceException("Debe haber al menos un piloto involucrado en el evento.");
+            }
+
+            Event nuevoEvento;
+
+            if (tipo == IncidentType.None)
+            {
+                // Si no hay incidentes, creamos un evento normal
+                nuevoEvento = new Event(descripcion, vuelta, fecha, carrera);
+            } else
+            {
+                // Si hay incidentes, creamos un evento Noted con el tipo de incidente
+                nuevoEvento = new Noted(descripcion, vuelta, fecha, tipo, carrera);
+            }
+
+            // Vinculamos todos los participantes al evento
+            foreach (Participation p in participantes)
+            {
+                nuevoEvento.AddParticipant(p);
+            }
+
+            dal.Insert<Event>(nuevoEvento);
+            dal.Commit();
+        }
+
+        // Fin del Caso 4
     }
 }
