@@ -29,5 +29,15 @@ namespace F1Gest.Services
         ICollection<Participation> GetParticipationsByRace(Race carrera);
         void AddEvent(String descripcion, int vuelta, DateTime fecha, IncidentType tipo, Race carrera, ICollection<Participation> participantes);
 
+        // Caso 5
+        ICollection<Noted> GetNotedEventsNotInvestigated(Race carrera);
+        void ReviewEvent(Noted evento, bool investigar);
+        // Fin del Caso 5
+
+        // Caso 6
+        ICollection<Noted> GetInvestigatedEventsWithoutPenalty(Race carrera);
+        void NoPenaltyEvent(Noted evento);
+        // Fin del Caso 6
+
     }
 }

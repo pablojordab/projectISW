@@ -208,5 +208,85 @@ namespace F1Gest.Services
         }
 
         // Fin del Caso 4
+
+        // Caso 5
+        public ICollection<Noted> GetNotedEventsNotInvestigated(Race carrera)
+        {
+            if (carrera == null) throw new ServiceException("Debe elegir una carrera.");
+
+            return carrera.Events.OfType<Noted>()
+                .Where(n => n.Investigated == UnderInvestigation.None)
+                .OrderBy(n => n.TimeStamp)
+                .ToList();
+        }
+
+        public void ReviewEvent(Noted evento, bool investigar)
+        {
+            if (evento == null)
+            {
+                throw new ServiceException("Debe elegir un evento.");
+            }
+
+            if (evento.Investigated != UnderInvestigation.None)
+            {
+                throw new ServiceException("El evento ya ha sido revisado.");
+            }
+
+            if (investigar)
+            {
+                evento.Investigated = UnderInvestigation.Yes;
+            } else
+            {
+                evento.Investigated = UnderInvestigation.NotNecessary;
+            }
+
+            dal.Commit();
+        }
+
+        // Fin del Caso 5
+
+        // Caso 6
+        public ICollection<Noted> GetInvestigatedEventsWithoutPenalty(Race carrera)
+        {
+            if (carrera == null) throw new ServiceException("Debe elegir una carrera.");
+
+            return carrera.Events.OfType<Noted>()
+                .Where(n => n.Investigated == UnderInvestigation.Yes && n.Penalty == null)
+                .OrderBy(n => n.TimeStamp)
+                .ToList();
+        }
+
+        public void NoPenaltyEvent(Noted evento)
+        {
+            if (evento == null)
+            {
+                throw new ServiceException("Debe elegir un evento.");
+            }
+
+            if (evento.Investigated != UnderInvestigation.Yes)
+            {
+                throw new ServiceException("El evento no está bajo investigación.");
+            }
+
+            if (evento.Penalty != null)
+            {
+                throw new ServiceException("El evento ya tiene un castigo registrado.");
+            }
+
+            Participation participante = evento.InvolvedParticipants.FirstOrDefault();
+
+            if (participante == null)
+            {
+                throw new ServiceException("El evento no tiene pilotos involucrados.");
+            }
+
+            Penalty castigo = new Penalty(PenaltyApplication.None, PenaltyType.NoFurtherAction, evento, participante);
+            evento.Penalty = castigo;
+
+            dal.Insert<Penalty>(castigo);
+            dal.Commit();
+        }
+
+        // Fin del Caso 6
     }
 }
