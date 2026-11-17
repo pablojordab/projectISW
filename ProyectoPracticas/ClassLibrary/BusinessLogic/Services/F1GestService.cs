@@ -161,6 +161,137 @@ namespace F1Gest.Services
 
 
 
+        // Caso 2: Contratar un piloto en un equipo
+
+        public ICollection<Team> GetAllTeams()
+        {
+            return dal.GetAll<Team>().OrderBy(t => t.Name).ToList();
+        }
+
+        public ICollection<Driver> GetDriversWithoutTeamToday()
+        {
+            return dal.GetAll<Driver>()
+                      .Where(d => !d.HasTeamOn(DateTime.Today))
+                      .OrderBy(d => d.Name)
+                      .ToList();
+        }
+
+        public void HireDriver(Team team, Driver driver, DriverRole role, DateTime start, DateTime endContract)
+        {
+            if (team == null || driver == null)
+                throw new ServiceException("Debe seleccionar un equipo y un piloto.");
+            if (dal.GetById<Team>(team.Name) == null)
+                throw new ServiceException("El equipo " + team.Name + " no existe.");
+            if (dal.GetById<Driver>(driver.Code) == null)
+                throw new ServiceException("El piloto " + driver.Code + " no existe.");
+            if (start.Date > endContract.Date)
+                throw new ServiceException("La fecha de inicio del contrato no puede ser posterior a la de finalización.");
+            if (start.Date > DateTime.Today || endContract.Date < DateTime.Today)
+                throw new ServiceException("Las fechas del contrato deben incluir el día de hoy.");
+            if (driver.HasTeamOn(DateTime.Today))
+                throw new ServiceException("El piloto " + driver.Code + " ya tiene contrato en vigor con un equipo.");
+
+            Contract contract = new Contract(endContract, role, start, driver, team);
+            driver.Contracts.Add(contract);
+            team.Contracts.Add(contract);
+
+            dal.Insert<Contract>(contract);
+            dal.Commit();
+        }
+
+        // Fin del Caso 2
+
+
+        // Caso 3: Inscribir un piloto en una carrera
+
+        public ICollection<Race> GetPendingRaces()
+        {
+            return dal.GetAll<Race>()
+                      .Where(r => r.IsPending(DateTime.Today))
+                      .OrderBy(r => r.Date)
+                      .ToList();
+        }
+
+        public ICollection<Driver> GetRegisteredDrivers(Race race)
+        {
+            CheckPendingRace(race);
+            return race.GetRegisteredDrivers();
+        }
+
+        public ICollection<Driver> GetAvailableDrivers(Race race)
+        {
+            CheckPendingRace(race);
+            return dal.GetAll<Driver>()
+                      .Where(d => GetRegistrationProblem(race, d) == null)
+                      .OrderBy(d => d.Name)
+                      .ToList();
+        }
+
+        public void RegisterDriverInRace(Race race, Driver driver)
+        {
+            CheckPendingRace(race);
+            if (driver == null)
+                throw new ServiceException("Debe seleccionar un piloto.");
+
+            string problem = GetRegistrationProblem(race, driver);
+            if (problem != null)
+                throw new ServiceException(problem);
+
+            Contract contract = driver.GetContractOn(DateTime.Today);
+            Participation participation = new Participation(contract, race);
+            race.Participations.Add(participation);
+            contract.Participations.Add(participation);
+
+            dal.Insert<Participation>(participation);
+            dal.Commit();
+        }
+
+        public void UnregisterDriverFromRace(Race race, Driver driver)
+        {
+            CheckPendingRace(race);
+            if (driver == null)
+                throw new ServiceException("Debe seleccionar un piloto.");
+
+            Participation participation = race.GetParticipationOf(driver);
+            if (participation == null)
+                throw new ServiceException("El piloto " + driver.Code + " no está inscrito en esta carrera.");
+            if (participation.Events.Any() || participation.Penalties.Any())
+                throw new ServiceException("No se puede eliminar la participación: ya tiene eventos o sanciones registrados.");
+
+            race.Participations.Remove(participation);
+            participation.Contract.Participations.Remove(participation);
+
+            dal.Delete<Participation>(participation);
+            dal.Commit();
+        }
+
+        private void CheckPendingRace(Race race)
+        {
+            if (race == null)
+                throw new ServiceException("Debe seleccionar una carrera.");
+            if (!race.IsPending(DateTime.Today))
+                throw new ServiceException("La carrera ya se ha disputado.");
+        }
+
+        // Devuelve null si el piloto se puede inscribir en la carrera, o el motivo por el que no
+        private string GetRegistrationProblem(Race race, Driver driver)
+        {
+            if (race.IsDriverRegistered(driver))
+                return "El piloto " + driver.Code + " ya está inscrito en esta carrera.";
+
+            Contract contract = driver.GetContractOn(DateTime.Today);
+            if (contract == null)
+                return "El piloto " + driver.Code + " no tiene contrato en vigor.";
+
+            if (race.CountParticipantsOf(contract.Team) >= Race.MaxDriversPerTeam)
+                return "El equipo " + contract.Team.Name + " ya ha inscrito " + Race.MaxDriversPerTeam + " pilotos en esta carrera.";
+
+            return null;
+        }
+
+        // Fin del Caso 3
+
+
         // Caso 4
         public ICollection<Race> GetAllRaces()
         {

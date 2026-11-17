@@ -8,6 +8,9 @@ namespace F1Gest.Entities
 {
     public partial class Race
     {
+        // Máximo de pilotos que un mismo equipo puede inscribir en una carrera
+        public const int MaxDriversPerTeam = 2;
+
         public Race()
         {
             // Colecciones
@@ -25,6 +28,34 @@ namespace F1Gest.Entities
             // Relaciones a 1
             Championship = championship;
             Circuit = circuit;
+        }
+
+        // La carrera aún no se ha disputado
+        public bool IsPending(DateTime today)
+        {
+            return Date.Date >= today.Date;
+        }
+
+        // Participación del piloto en esta carrera, o null si no está inscrito
+        public Participation GetParticipationOf(Driver driver)
+        {
+            return Participations.FirstOrDefault(p => p.Contract.Driver.Code == driver.Code);
+        }
+
+        public bool IsDriverRegistered(Driver driver)
+        {
+            return GetParticipationOf(driver) != null;
+        }
+
+        public ICollection<Driver> GetRegisteredDrivers()
+        {
+            return Participations.Select(p => p.Contract.Driver).ToList();
+        }
+
+        // Número de pilotos del equipo inscritos en esta carrera
+        public int CountParticipantsOf(Team team)
+        {
+            return Participations.Count(p => p.Contract.Team.Name == team.Name);
         }
     }
 }

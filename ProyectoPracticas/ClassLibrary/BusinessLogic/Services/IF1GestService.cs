@@ -24,7 +24,19 @@ namespace F1Gest.Services
         //
         void SaveDriver(Driver driver);
 
+        // Caso 2
+        ICollection<Team> GetAllTeams();
+        ICollection<Driver> GetDriversWithoutTeamToday();
+        void HireDriver(Team team, Driver driver, DriverRole role, DateTime start, DateTime endContract);
 
+        // Caso 3
+        ICollection<Race> GetPendingRaces();
+        ICollection<Driver> GetRegisteredDrivers(Race race);
+        ICollection<Driver> GetAvailableDrivers(Race race);
+        void RegisterDriverInRace(Race race, Driver driver);
+        void UnregisterDriverFromRace(Race race, Driver driver);
+
+        // Caso 4
         ICollection<Race> GetAllRaces();
         ICollection<Participation> GetParticipationsByRace(Race carrera);
         void AddEvent(String descripcion, int vuelta, DateTime fecha, IncidentType tipo, Race carrera, ICollection<Participation> participantes);
