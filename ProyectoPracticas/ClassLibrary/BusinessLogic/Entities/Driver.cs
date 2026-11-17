@@ -20,5 +20,17 @@ namespace F1Gest.Entities
             this.Nationality = nationality;
             this.Number = number;
         }
+
+        // Contrato en vigor en esa fecha, o null si no tiene
+        public Contract GetContractOn(DateTime date)
+        {
+            return Contracts.FirstOrDefault(c => c.IsActiveOn(date));
+        }
+
+        // El piloto tiene equipo en esa fecha
+        public bool HasTeamOn(DateTime date)
+        {
+            return GetContractOn(date) != null;
+        }
     }
 }
