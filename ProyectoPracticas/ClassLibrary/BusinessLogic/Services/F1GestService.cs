@@ -419,5 +419,64 @@ namespace F1Gest.Services
         }
 
         // Fin del Caso 6
+
+        // Caso 7
+        public void PenalizeEvent(Noted evento, Participation participante, PenaltyType tipo, PenaltyApplication aplicacion)
+        {
+            if (evento == null)
+            {
+                throw new ServiceException("Debe elegir un evento.");
+            }
+
+            if (evento.Investigated != UnderInvestigation.Yes)
+            {
+                throw new ServiceException("El evento no está bajo investigación.");
+            }
+
+            if (evento.Penalty != null)
+            {
+                throw new ServiceException("El evento ya tiene un castigo registrado.");
+            }
+
+            if (participante == null || !evento.InvolvedParticipants.Contains(participante))
+            {
+                throw new ServiceException("Debe elegir un piloto implicado en el evento.");
+            }
+
+            if (tipo == PenaltyType.NoFurtherAction)
+            {
+                throw new ServiceException("Debe elegir un tipo de castigo.");
+            }
+
+            if (aplicacion == PenaltyApplication.None)
+            {
+                throw new ServiceException("Debe indicar si el castigo se aplica al piloto o al equipo.");
+            }
+
+            Penalty castigo = new Penalty(aplicacion, tipo, evento, participante);
+            evento.Penalty = castigo;
+
+            dal.Insert<Penalty>(castigo);
+            dal.Commit();
+        }
+        // Fin del Caso 7
+
+        // Caso 8
+        public ICollection<Penalty> GetRacePenalties(Race carrera)
+        {
+            if (carrera == null)
+            {
+                throw new ServiceException("Debe elegir una carrera.");
+            }
+
+            return carrera.Events
+                .OfType<Noted>()
+                .Where(evento => evento.Penalty != null
+                              && evento.Penalty.Type != PenaltyType.NoFurtherAction)
+                .OrderBy(evento => evento.TimeStamp)
+                .Select(evento => evento.Penalty)
+                .ToList();
+        }
+        // Fin del Caso 8
     }
 }

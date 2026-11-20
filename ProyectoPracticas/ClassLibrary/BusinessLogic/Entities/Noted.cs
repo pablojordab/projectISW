@@ -17,7 +17,7 @@ namespace F1Gest.Entities
         public Noted(string description, int lap, DateTime timeStamp, IncidentType incidentType, Race race, UnderInvestigation investigated = UnderInvestigation.None) : base(description, lap, timeStamp, race)
         {
             IncidentType = incidentType;
-            Investigated = UnderInvestigation.None;
+            Investigated = investigated;
         }
     }
 }

@@ -51,5 +51,13 @@ namespace F1Gest.Services
         void NoPenaltyEvent(Noted evento);
         // Fin del Caso 6
 
+        // Caso 7
+        void PenalizeEvent(Noted evento, Participation participante, PenaltyType tipo, PenaltyApplication aplicacion);
+        // Fin del Caso 7
+
+        // Caso 8
+        ICollection<Penalty> GetRacePenalties(Race carrera);
+        // Fin del Caso 8
+
     }
 }
