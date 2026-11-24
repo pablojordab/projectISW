@@ -10,17 +10,15 @@ namespace F1Gest.GUI
 {
     internal static class Program
     {
-        /// <summary>
-        /// Punto de entrada principal para la aplicación.
-        /// </summary>
+        
         [STAThread]
         static void Main()
         {
-           IF1GestService service = new F1GestService(new EntityFrameworkDAL(new F1GestDbContext()));
+            IF1GestService service = new F1GestService(new EntityFrameworkDAL(new F1GestDbContext()));
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            //Application.Run(new F1GestApp(service);
-            //crear app
+
+            Application.Run(new F1GestApp(service));
         }
     }
 }
