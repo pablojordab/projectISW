@@ -4,6 +4,7 @@
   </Folder>
   <Folder Name="/Presentation/">
     <File Path="Class2.cs" />
+    <Project Path="F1Gest.GUI/F1Gest.GUI.csproj" Id="1c00c3b5-04db-4d65-8624-95656c03f855" />
   </Folder>
   <Folder Name="/Testing/">
     <File Path="Class3.cs" />
