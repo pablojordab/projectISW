@@ -20,14 +20,43 @@ namespace F1Gest.GUI
             InitializeComponent(); 
         }
 
-        public F1GestApp(IF1GestService s) 
-        { 
-            InitializeComponent(); 
+        public F1GestApp(IF1GestService s)
+        {
+            InitializeComponent();
+            service = s;
         }
 
         private void F1GestApp_Load(object sender, EventArgs e)
         {
 
         }
+
+        private void reviewEventToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            new ReviewEventForm(service).ShowDialog();
+        }
+
+        private void investigateEventToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            new InvestigateAndPenalizeForm(service).ShowDialog();
+        }
+
+        // FALTA: inicializar la BD (menú Base de datos)
+        // service.DBInitialization();
+
+        // FALTA: formulario nuevo piloto (menú Administrador)
+        // new NewDriverForm(service).ShowDialog();
+
+        // FALTA: formulario contratar piloto (menú Administrador)
+        // new HireDriverForm(service).ShowDialog();
+
+        // FALTA: formulario inscribir piloto (menú Administrador)
+        // new EnrollDriverForm(service).ShowDialog();
+
+        // FALTA: formulario añadir evento (menú Comisario)
+        // new AddEventForm(service).ShowDialog();
+
+        // FALTA: formulario listado de sancionados (menú Administrador)
+        // new PenaltiesListForm(service).ShowDialog();
     }
 }
