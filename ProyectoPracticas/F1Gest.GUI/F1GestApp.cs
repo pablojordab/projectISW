@@ -11,14 +11,16 @@ using System.Windows.Forms;
 
 namespace F1Gest.GUI
 {
-    public partial class F1GestApp : F1GestFormBase
+    public partial class F1GestApp : Form
     {
+        protected IF1GestService service = null;
+
         public F1GestApp() 
         { 
             InitializeComponent(); 
         }
 
-        public F1GestApp(IF1GestService s) : base(s) 
+        public F1GestApp(IF1GestService s) 
         { 
             InitializeComponent(); 
         }
