@@ -56,6 +56,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ContratarPiloto.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ContratarPiloto.Designer.cs">
+      <DependentUpon>ContratarPiloto.cs</DependentUpon>
+    </Compile>
     <Compile Include="F1GestApp.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -74,6 +80,12 @@
     <Compile Include="InvestigateAndPenalizeForm.Designer.cs">
       <DependentUpon>InvestigateAndPenalizeForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="NewDriver.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="NewDriver.Designer.cs">
+      <DependentUpon>NewDriver.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReviewEventForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -88,8 +100,14 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="ContratarPiloto.resx">
+      <DependentUpon>ContratarPiloto.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="F1GestApp.resx">
       <DependentUpon>F1GestApp.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="NewDriver.resx">
+      <DependentUpon>NewDriver.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="PenalizeEvent.resx">
       <DependentUpon>PenalizeEvent.cs</DependentUpon>

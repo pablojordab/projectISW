@@ -8,8 +8,9 @@ using System.Windows.Forms;
 
 namespace F1Gest.GUI
 {
-    public partial class InvestigateAndPenalizeForm : F1GestFormBase
+    public partial class InvestigateAndPenalizeForm : Form
     {
+        protected IF1GestService service = null;
         private List<Race> races;
         private List<Noted> events;
         private List<Participation> participants;
@@ -19,7 +20,7 @@ namespace F1Gest.GUI
             InitializeComponent();
         }
 
-        public InvestigateAndPenalizeForm(IF1GestService s) : base(s)
+        public InvestigateAndPenalizeForm(IF1GestService s)
         {
             InitializeComponent();
             LoadData();
