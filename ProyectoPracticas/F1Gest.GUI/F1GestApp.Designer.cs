@@ -32,6 +32,8 @@
             this.baseDeDatosToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.administradorToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.comisarioToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.reviewEventToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.investigateEventToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -62,9 +64,26 @@
             // 
             // comisarioToolStripMenuItem
             // 
+            this.comisarioToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.reviewEventToolStripMenuItem,
+            this.investigateEventToolStripMenuItem});
             this.comisarioToolStripMenuItem.Name = "comisarioToolStripMenuItem";
             this.comisarioToolStripMenuItem.Size = new System.Drawing.Size(90, 24);
             this.comisarioToolStripMenuItem.Text = "Comisario";
+            //
+            // reviewEventToolStripMenuItem
+            //
+            this.reviewEventToolStripMenuItem.Name = "reviewEventToolStripMenuItem";
+            this.reviewEventToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.reviewEventToolStripMenuItem.Text = "Revisar evento";
+            this.reviewEventToolStripMenuItem.Click += new System.EventHandler(this.reviewEventToolStripMenuItem_Click);
+            //
+            // investigateEventToolStripMenuItem
+            //
+            this.investigateEventToolStripMenuItem.Name = "investigateEventToolStripMenuItem";
+            this.investigateEventToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.investigateEventToolStripMenuItem.Text = "Investigar evento";
+            this.investigateEventToolStripMenuItem.Click += new System.EventHandler(this.investigateEventToolStripMenuItem_Click);
             // 
             // F1GestApp
             // 
@@ -88,6 +107,8 @@
         private System.Windows.Forms.ToolStripMenuItem baseDeDatosToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem administradorToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem comisarioToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem reviewEventToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem investigateEventToolStripMenuItem;
     }
 }
 

@@ -68,19 +68,31 @@
     <Compile Include="F1GestFormBase.Designer.cs">
       <DependentUpon>F1GestFormBase.cs</DependentUpon>
     </Compile>
-    <Compile Include="NewDriver.cs">
+    <Compile Include="InvestigateAndPenalizeForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="NewDriver.Designer.cs">
-      <DependentUpon>NewDriver.cs</DependentUpon>
+    <Compile Include="InvestigateAndPenalizeForm.Designer.cs">
+      <DependentUpon>InvestigateAndPenalizeForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReviewEventForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReviewEventForm.Designer.cs">
+      <DependentUpon>ReviewEventForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PenalizeEvent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PenalizeEvent.Designer.cs">
+      <DependentUpon>PenalizeEvent.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="F1GestApp.resx">
       <DependentUpon>F1GestApp.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="NewDriver.resx">
-      <DependentUpon>NewDriver.cs</DependentUpon>
+    <EmbeddedResource Include="PenalizeEvent.resx">
+      <DependentUpon>PenalizeEvent.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
