@@ -41,6 +41,19 @@ namespace F1Gest.GUI
             new InvestigateAndPenalizeForm(service).ShowDialog();
         }
 
+        private void administradorToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (var formulario = new PenaltiesListForm(service))
+            {
+                formulario.ShowDialog(this);
+            }
+        }
+
         // FALTA: inicializar la BD (menú Base de datos)
         // service.DBInitialization();
 

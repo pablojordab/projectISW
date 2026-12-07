@@ -18,68 +18,111 @@ namespace F1Gest.GUI
         public InvestigateAndPenalizeForm()
         {
             InitializeComponent();
+
+            foreach (DataGridViewColumn column in eventsDataGridView.Columns)
+            {
+                column.SortMode = DataGridViewColumnSortMode.NotSortable;
+            }
         }
 
-        public InvestigateAndPenalizeForm(IF1GestService s)
+        public InvestigateAndPenalizeForm(IF1GestService s) : this()
         {
-            InitializeComponent();
+            this.service = s;
             LoadData();
         }
 
         private void LoadData()
         {
-            races = service.GetAllRaces().OrderBy(r => r.Date).ToList();
-            foreach (Race r in races)
-                racesComboBox.Items.Add(r.Circuit.Name + " - " + r.Date.ToShortDateString());
+            races = service.GetAllRaces().OrderBy(race => race.Date).ToList();
+
+            foreach (Race race in races)
+            {
+                racesComboBox.Items.Add(
+                    race.Circuit.Name + " - " + race.Date.ToShortDateString());
+            }
 
             foreach (PenaltyType type in Enum.GetValues(typeof(PenaltyType)))
-                if (type != PenaltyType.NoFurtherAction) penaltyTypeComboBox.Items.Add(type);
+            {
+                if (type != PenaltyType.NoFurtherAction)
+                {
+                    penaltyTypeComboBox.Items.Add(type);
+                }
+            }
 
             foreach (PenaltyApplication application in Enum.GetValues(typeof(PenaltyApplication)))
-                if (application != PenaltyApplication.None) applicationComboBox.Items.Add(application);
+            {
+                if (application != PenaltyApplication.None)
+                {
+                    applicationComboBox.Items.Add(application);
+                }
+            }
         }
 
-        // Eventos investigados sin castigo
         private void LoadEvents()
         {
-            events = service.GetInvestigatedEventsWithoutPenalty(races[racesComboBox.SelectedIndex]).ToList();
+            int raceIndex = racesComboBox.SelectedIndex;
 
-            BindingList<object> bindinglist = new BindingList<object>();
-            foreach (Noted n in events)
-                bindinglist.Add(new
+            if (races == null || raceIndex < 0 || raceIndex >= races.Count)
+            {
+                events = new List<Noted>();
+            }
+            else
+            {
+                events = service.GetInvestigatedEventsWithoutPenalty(races[raceIndex])
+                    .ToList();
+            }
+
+            BindingList<object> eventRows = new BindingList<object>();
+
+            foreach (Noted raceEvent in events)
+            {
+                eventRows.Add(new
                 {
-                    ds_Lap = n.Lap,
-                    ds_Time = n.TimeStamp,
-                    ds_Type = n.IncidentType,
-                    ds_Description = n.Description,
-                    ds_Drivers = string.Join(", ", n.InvolvedParticipants.Select(p => p.Contract.Driver.Code))
+                    ds_Lap = raceEvent.Lap,
+                    ds_Time = raceEvent.TimeStamp,
+                    ds_Type = raceEvent.IncidentType,
+                    ds_Description = raceEvent.Description,
+                    ds_Drivers = string.Join(", ",
+                        raceEvent.InvolvedParticipants.Select(p => p.Contract.Driver.Code))
                 });
-            eventsBindingSource.DataSource = bindinglist;
+            }
 
+            eventsBindingSource.DataSource = eventRows;
             LoadParticipants();
         }
 
-        // Pilotos implicados en el evento seleccionado
         private void LoadParticipants()
         {
-            Noted selected = GetSelectedEvent();
-            participants = selected == null ? new List<Participation>() : selected.InvolvedParticipants.ToList();
+            Noted selectedEvent = GetSelectedEvent();
+
+            participants = selectedEvent == null
+                ? new List<Participation>()
+                : selectedEvent.InvolvedParticipants.ToList();
 
             driversComboBox.Items.Clear();
-            foreach (Participation p in participants)
-                driversComboBox.Items.Add(p.Contract.Driver.Code);
+
+            foreach (Participation participant in participants)
+            {
+                driversComboBox.Items.Add(participant.Contract.Driver.Code);
+            }
         }
 
         private Noted GetSelectedEvent()
         {
             DataGridViewRow row = eventsDataGridView.CurrentRow;
-            if (events == null || row == null || row.Index >= events.Count) return null;
+
+            if (events == null || row == null || row.Index < 0 || row.Index >= events.Count)
+            {
+                return null;
+            }
+
             return events[row.Index];
         }
 
         private void ShowError(string message)
         {
-            MessageBox.Show(this, message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+            MessageBox.Show(this, message, "Error",
+                MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
         }
 
         private void racesComboBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -94,14 +137,22 @@ namespace F1Gest.GUI
 
         private void penalizeButton_Click(object sender, EventArgs e)
         {
-            if (racesComboBox.SelectedIndex < 0) return;
+            if (racesComboBox.SelectedIndex < 0)
+            {
+                return;
+            }
 
-            // Si falta algún dato, el servicio devuelve el error
-            Participation participant = driversComboBox.SelectedIndex < 0 ? null : participants[driversComboBox.SelectedIndex];
+            Participation participant = driversComboBox.SelectedIndex < 0
+                ? null
+                : participants[driversComboBox.SelectedIndex];
+
             PenaltyType type = penaltyTypeComboBox.SelectedItem == null
-                ? PenaltyType.NoFurtherAction : (PenaltyType)penaltyTypeComboBox.SelectedItem;
+                ? PenaltyType.NoFurtherAction
+                : (PenaltyType)penaltyTypeComboBox.SelectedItem;
+
             PenaltyApplication application = applicationComboBox.SelectedItem == null
-                ? PenaltyApplication.None : (PenaltyApplication)applicationComboBox.SelectedItem;
+                ? PenaltyApplication.None
+                : (PenaltyApplication)applicationComboBox.SelectedItem;
 
             try
             {
@@ -116,7 +167,10 @@ namespace F1Gest.GUI
 
         private void noPenaltyButton_Click(object sender, EventArgs e)
         {
-            if (racesComboBox.SelectedIndex < 0) return;
+            if (racesComboBox.SelectedIndex < 0)
+            {
+                return;
+            }
 
             try
             {
