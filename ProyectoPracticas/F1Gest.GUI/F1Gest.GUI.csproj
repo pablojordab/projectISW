@@ -56,6 +56,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AddEvent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddEvent.Designer.cs">
+      <DependentUpon>AddEvent.cs</DependentUpon>
+    </Compile>
     <Compile Include="ContratarPiloto.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -73,6 +79,12 @@
     </Compile>
     <Compile Include="F1GestFormBase.Designer.cs">
       <DependentUpon>F1GestFormBase.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InscribirPiloto.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="InscribirPiloto.Designer.cs">
+      <DependentUpon>InscribirPiloto.cs</DependentUpon>
     </Compile>
     <Compile Include="InvestigateAndPenalizeForm.cs">
       <SubType>Form</SubType>
@@ -106,11 +118,17 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="AddEvent.resx">
+      <DependentUpon>AddEvent.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ContratarPiloto.resx">
       <DependentUpon>ContratarPiloto.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="F1GestApp.resx">
       <DependentUpon>F1GestApp.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InscribirPiloto.resx">
+      <DependentUpon>InscribirPiloto.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="NewDriver.resx">
       <DependentUpon>NewDriver.cs</DependentUpon>

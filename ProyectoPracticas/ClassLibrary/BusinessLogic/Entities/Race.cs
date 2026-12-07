@@ -57,5 +57,12 @@ namespace F1Gest.Entities
         {
             return Participations.Count(p => p.Contract.Team.Name == team.Name);
         }
+
+
+
+        public override string ToString() 
+        { 
+            return (Circuit != null ? Circuit.Name : "Carrera") + " (" + Date.ToShortDateString() + ")"; 
+        }
     }
 }

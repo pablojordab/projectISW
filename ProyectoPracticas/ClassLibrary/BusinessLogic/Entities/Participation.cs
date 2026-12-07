@@ -23,5 +23,12 @@ namespace F1Gest.Entities
             this.Contract = contract;
             this.Race = race;
         }
+
+
+
+        public override string ToString() 
+        { 
+            return Contract.Driver.Name; 
+        }
     }
 }

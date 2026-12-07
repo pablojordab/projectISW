@@ -1,4 +1,6 @@
-﻿using F1Gest.Services;
+﻿using F1Gest.Entities;
+using F1Gest.Persistence;
+using F1Gest.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -15,9 +17,9 @@ namespace F1Gest.GUI
     {
         protected IF1GestService service = null;
 
-        public F1GestApp() 
-        { 
-            InitializeComponent(); 
+        public F1GestApp()
+        {
+            InitializeComponent();
         }
 
         public F1GestApp(IF1GestService s)
@@ -54,6 +56,18 @@ namespace F1Gest.GUI
             }
         }
 
+
+        private void inscribirPilotoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            InscribirPiloto form = new InscribirPiloto(service);
+            form.ShowDialog();
+        }
+
+        private void añadirEventoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            new AddEvent(service).ShowDialog();
+        }
+
         // FALTA: inicializar la BD (menú Base de datos)
         // service.DBInitialization();
 
@@ -71,5 +85,6 @@ namespace F1Gest.GUI
 
         // FALTA: formulario listado de sancionados (menú Administrador)
         // new PenaltiesListForm(service).ShowDialog();
+
     }
 }
